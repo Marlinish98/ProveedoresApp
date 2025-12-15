@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Name="PaginaProveedores"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModel="clr-namespace:ProveedoresApp.ViewModels"
+             xmlns:model="clr-namespace:ProveedoresApp.Models"
+             x:Class="ProveedoresApp.Views.ProveedoresListaView"
+             Title="Gestión de Proveedores">
+
+    <ContentPage.BindingContext>
+        <viewModel:ProveedoresViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="10">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout Background="#FF004E8D" Padding="20">
+                <Label Text="Gestión de Proveedores"
+                       TextColor="White"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="Ingrese los datos de su proveedor"
+                       TextColor="White"
+                       FontSize="12"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Campos de ingreso -->
+            <Label Text="Nombre" FontAttributes="Bold"/>
+            <Entry Placeholder="Ej: Distribuidora ABC"
+                   Text="{Binding SelectedProveedor.Nombre}"/>
+
+            <Label Text="Teléfono" FontAttributes="Bold"/>
+            <Entry Placeholder="Ej: 22334455"
+                   Keyboard="Numeric"
+                   Text="{Binding SelectedProveedor.Telefono}"/>
+
+            <Label Text="Email" FontAttributes="Bold"/>
+            <Entry Placeholder="Ej: proveedor@email.com"
+                   Keyboard="Email"
+                   Text="{Binding SelectedProveedor.Email}"/>
+
+            <Label Text="Dirección" FontAttributes="Bold"/>
+            <Entry Placeholder="Ej: Calle 123"
+                   Text="{Binding SelectedProveedor.Direccion}"/>
+
+            <Label Text="Producto" FontAttributes="Bold"/>
+            <Entry Placeholder="Ej: Lácteos"
+                   Text="{Binding SelectedProveedor.Producto}"/>
+
+            <!-- Botones generales -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Guardar"
+                        Background="#FF004E8D"
+                        TextColor="White"
+                        Command="{Binding GuardarProveedorCommand}"/>
+                <Button Text="Eliminar"
+                        Background="Red"
+                        TextColor="White"
+                        Command="{Binding EliminarProveedorCommand}"/>
+            </HorizontalStackLayout>
+
+            <!-- Lista de proveedores -->
+            <CollectionView ItemsSource="{Binding ProveedoresCollection}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedProveedor, Mode=TwoWay}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Proveedores">
+                        <Border StrokeShape="RoundRectangle 10"
+                                StrokeThickness="1"
+                                Margin="5"
+                                Padding="10">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Nombre, StringFormat='Nombre: {0}'}"
+                                       FontAttributes="Bold"/>
+                                <Label Text="{Binding Producto, StringFormat='Producto: {0}'}"/>
+                                <Label Text="{Binding Telefono, StringFormat='Teléfono: {0}'}"/>
+                                <Label Text="{Binding Email, StringFormat='Email: {0}'}"/>
+                                <Label Text="{Binding Direccion, StringFormat='Dirección: {0}'}"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
